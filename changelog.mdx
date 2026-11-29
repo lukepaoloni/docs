@@ -4,6 +4,14 @@ description: "Latest updates and improvements to MatrixRates Import/Export."
 ---
 
 <Update label="November 2026" description="v1.6.0">
+  ### Market-Driven Shipping
+
+  MatrixRates now supports stores that use Shopify's [market-driven shipping](/market-driven-shipping/overview), where rates are set per market instead of in shipping profiles.
+
+  - **One Import and One Export for the Whole Store** — You don't pick a delivery profile or a location. One file covers every market and every location you ship from.
+  - **Markets Page** — The app's home page lists your markets. Open one to see the rates you created in Shopify beside the rates you imported.
+  - **Same-Name Checks** — The app flags an imported rate that has the same name as one of your Shopify rates in a market, and blocks an import that would hide one of your Shopify rates. See [Rates With the Same Name](/market-driven-shipping/same-name-rates).
+
   ### Spreadsheet Improvements
 
   - **New Active Column** — Switch a rate on or off from your spreadsheet. Set the optional [`Active`](/spreadsheet-reference#active) column to `yes` or `no`, or leave it blank for `yes`. Exports now include it, so rates you switched off stay off when you import your export again.
