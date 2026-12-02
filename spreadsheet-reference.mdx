@@ -1481,6 +1481,10 @@ Leave blank if you want the rate to apply to all cities in the country or provin
 
 In the **Postcode** and **City** columns, a `*` on its own turns the rate into a **catch-all**: it shows at checkout only when no other rate in the same country matches the customer's address more specifically. This lets you charge one price for specific areas and a different "everywhere else" price — without both rates appearing together.
 
+<Note>
+  On the Free plan, Postcode and City accept only `*` or a blank cell. A `*` imports without an error but does nothing at checkout, because postcode and city rules are part of the Growth and Scale plans.
+</Note>
+
 At checkout, rates fall into three groups:
 
 - **Specific rate** — has at least one Postcode or City pattern that isn't a bare `*` (e.g. `Tel Aviv`, or a partial wildcard like `10*`). It shows when the customer's address matches its city and postcode rules, and is hidden when it doesn't.
