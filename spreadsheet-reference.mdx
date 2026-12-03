@@ -13,8 +13,8 @@ This page explains every column in your shipping rates spreadsheet file. Use it 
 | Country Code | Yes | All Plans | Two-letter country code or `*` for all countries | "US" |
 | Country Name | No | All Plans | Full name of the country | "United States" |
 | Province | No | All Plans | Full state name, comma-separated list, or `*` for all | "California" |
-| Postcode | No | Growth, Scale | Comma-separated ZIP codes or wildcards (902*); `*` on its own makes the rate a fallback | "10001, 10002" |
-| City | No | Growth, Scale | Comma-separated cities or wildcards (New *); `*` on its own makes the rate a fallback | "New York, London" |
+| Postcode | No | Growth, Scale | Comma-separated ZIP codes or wildcards (902*); `!` before a pattern excludes it (`!BT*`); ranges such as `90001..90099` or UK `IV1..IV39`; `*` on its own makes the rate a fallback | "10001, 10002" |
+| City | No | Growth, Scale | Comma-separated cities or wildcards (New *); `!` before a city excludes it (`!Belfast`); `*` on its own makes the rate a fallback | "New York, London" |
 | Name | Yes | All Plans | A short name for this rate | "Standard Shipping" |
 | Description | No | All Plans | What the merchant sees at checkout | "Delivery in 3-7 days" |
 | Price | Yes | All Plans | Number (uses store currency) or Number + Currency (USD, GBP, etc.) | 9.99 |
@@ -1452,12 +1452,19 @@ The postal or ZIP code. You can enter a single code, a **comma-separated list** 
 - **90\*** — Matches any code starting with "90" (e.g., 90210, 90001)
 - **\*1AA** — Matches any code ending with "1AA"
 - **SW\* AA** — Matches codes like "SW1A 1AA" or "SW2 0AA"
+- **!BT\*** — Excludes: the rate is hidden for postcodes starting with "BT" (Northern Ireland). Combine it with other patterns to carve an area out, e.g. `IV*, !IV63 *` matches IV postcodes except IV63. A cell with only exclusions applies everywhere except those postcodes. Put the pattern straight after the `!`, with no space. You can't use `!` with `*` on its own.
+- **90001..90099** — Matches every postcode from 90001 to 90099, including both ends. Both ends need the same number of digits, lowest first. Works for countries whose postcodes start with digits, such as the US (ZIP+4 codes like "90012-1234" are compared on their first five digits), Australia, Germany, France and the Netherlands ("1012 AB" is compared on 1012).
+- **IV1..IV39** — UK (GB) only. Matches every postcode in districts IV1 to IV39, including IV1 and IV39, with or without the space (e.g. "IV39 1AA" or "IV391AA"). Both ends need the same letters, lowest first. Districts that end in a letter, such as EC1A or W1D, can't be used in a range, so list them instead. UK rows only accept district ranges, and other countries only accept number ranges.
 - **\*** — Fallback: the rate only shows when no other rate in the same country matches the customer's address more specifically. See [Fallback rates](#fallback-rates).
 
 Leave blank if you want the rate to apply to all postcodes. A blank cell is always shown — unlike `*`, it is never hidden by more specific rates.
 
 <Note>
   Always use `*` on its own in the cell. Don't combine it with other patterns in a comma-separated list (e.g. `*, 90210`).
+</Note>
+
+<Note>
+  **UK postcode districts.** `IV4*` also matches IV40 to IV49. To match district IV4 only, use `IV4 *`, with a space before the `*`. Likewise, `B*` matches every postcode starting with B, including BT (Northern Ireland), BA and BB. List districts such as `B1 *, B2 *` or use a range such as `B1..B99`.
 </Note>
 
 ### City
@@ -1468,6 +1475,7 @@ The city name. You can enter a single city, a **comma-separated list** (e.g. `Lo
 - **London** — Matches exactly "London"
 - **New \*** — Matches "New York", "New Orleans", etc.
 - **\* city** — Matches "Kansas City", "Jersey City", etc.
+- **!Belfast** — Excludes: the rate is hidden for customers in Belfast.
 - **\*** — Fallback: the rate only shows when no other rate in the same country matches the customer's address more specifically. See [Fallback rates](#fallback-rates).
 
 Leave blank if you want the rate to apply to all cities in the country or province. A blank cell is always shown — unlike `*`, it is never hidden by more specific rates.
@@ -1476,6 +1484,8 @@ Leave blank if you want the rate to apply to all cities in the country or provin
   Always use `*` on its own in the cell. Don't combine it with other patterns in a comma-separated list (e.g. `*, Haifa`).
 </Note>
 
+If a rate has several rows (same Name and same Country Code), give every row the same Postcode and City lists, or fill them in on one row only. If rows of the same rate list different postcodes or cities, the import stops with an error on that row. To charge different prices by area, give each price its own rate Name.
+
 ### Fallback rates
 <Badge color="green">Growth Plan</Badge> <Badge color="green">Scale Plan</Badge>
 
@@ -1483,7 +1493,7 @@ In the **Postcode** and **City** columns, a `*` on its own turns the rate into a
 
 At checkout, rates fall into three groups:
 
-- **Specific rate** — has at least one Postcode or City pattern that isn't a bare `*` (e.g. `Tel Aviv`, or a partial wildcard like `10*`). It shows when the customer's address matches its city and postcode rules, and is hidden when it doesn't.
+- **Specific rate** — has at least one Postcode or City pattern that isn't a bare `*` (e.g. `Tel Aviv`, or a partial wildcard like `10*`). It shows when the customer's address matches its city and postcode rules, and is hidden when it doesn't. A rate whose Postcode or City has only exclusions (e.g. `!BT*`) is also a specific rate, so it hides a `*` fallback rate everywhere except the postcodes or cities it excludes.
 - **Catch-all rate** — every Postcode and City pattern is exactly `*`: City `*` with Postcode blank, Postcode `*` with City blank, or both `*`. It shows only when no specific rate in the same country matches the customer's address, and is hidden when one does.
 - **No location rule** — both Postcode and City are blank. The rate is always shown. It never hides a catch-all, and it is never hidden by specific rates.
 
