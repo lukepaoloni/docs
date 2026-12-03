@@ -118,7 +118,49 @@ If you see a specific error message during import, find it below for a step-by-s
 
     See [Rates With the Same Name](/market-driven-shipping/same-name-rates#when-an-import-is-blocked) for why this happens.
   </Accordion>
+
+  <Accordion title="Row [number]: Invalid exclusion '[value]'">
+    **Cause:** A `Postcode` or `City` value starts with `!` but nothing valid follows it. This happens with `!` on its own, `!*`, or a space after the `!` (e.g. `! BT*`).
+
+    **Fix:**
+    1. Go to the row number mentioned in the error.
+    2. Put the postcode or city straight after the `!`, with no space, e.g. `!BT*` or `!Belfast`.
+    3. To exclude an area from an "everywhere else" rate, list the exclusions on their own (e.g. `!BT*, !HS*`) instead of combining them with `*`.
+
+    See [Postcode](/spreadsheet-reference#postcode) for how exclusions work.
+  </Accordion>
+
+  <Accordion title="Row [number]: Invalid postcode range '[value]'">
+    **Cause:** A `Postcode` range (two values joined by `..`) isn't in a format the importer understands. The rules depend on the country:
+    - **UK (GB):** two postcode districts with the same letters, lowest first, e.g. `IV1..IV39`. Districts that end in a letter, such as `EC1A`, can't be used in a range.
+    - **Other countries:** two postcodes with the same number of digits, lowest first, e.g. `90001..90099`.
+
+    Ranges can't contain spaces or `*`.
+
+    **Fix:**
+    1. Go to the row number mentioned in the error.
+    2. Rewrite the range in the format above, or list the postcodes separated by commas instead.
+  </Accordion>
+
+  <Accordion title="Row [number]: Shipping method '[name]' targets different postcodes across rows">
+    **Cause:** Several rows share the same rate `Name` and `Country Code` but list different `Postcode` (or `City`) values. A rate can only have one set of postcodes.
+
+    **Fix:**
+    1. To charge different prices by area, give each price its own rate `Name`, and list its postcodes comma-separated in a single row.
+    2. If the rows are price tiers of the same rate, give every row the same `Postcode` and `City` lists, or fill them in on one row only.
+  </Accordion>
 </AccordionGroup>
+
+## Checkout shows more rates than expected
+
+If customers in one area are offered several rates, check how your `Postcode` patterns overlap:
+
+- **A wildcard straight after a number matches longer districts too.** `IV4*` matches IV4 and also IV40 to IV49. Use `IV4 *`, with a space before the `*`, to match district IV4 only.
+- **A wildcard after a letter matches every area starting with that letter.** `B*` matches Birmingham (B1, B2…) but also BT (Northern Ireland), BA and BB. List the districts (`B1 *, B2 *`) or use a range (`B1..B99`).
+- **Specific rates never hide each other.** If two rates both match a postcode, both show and the customer can pick the cheaper one. Make sure the postcode lists don't overlap.
+- **To stop delivery to an area**, make sure no rate matches it: give every rate for that country a postcode list, exclude the area with `!` (e.g. `!BT*`), and avoid blank postcodes, which show everywhere.
+
+Postcode rules don't appear in Shopify's shipping settings. Test them by going to checkout with an address in each area.
 
 ## Still stuck?
 
