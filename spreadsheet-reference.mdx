@@ -1486,6 +1486,8 @@ Leave blank if you want the rate to apply to all cities in the country or provin
 
 If a rate has several rows (same Name and same Country Code), give every row the same Postcode and City lists, or fill them in on one row only. If rows of the same rate list different postcodes or cities, the import stops with an error on that row. To charge different prices by area, give each price its own rate Name.
 
+Postcode and City rules follow the rate Name, not the delivery profile. If two of your delivery profiles have a rate with the same Name and Country Code, give both the same Postcode and City lists, or give the rates different Names. If both have lists and they differ, the profile you imported last sets the lists for both, and the import preview warns you. If only one has lists, they apply to both rates.
+
 ### Fallback rates
 <Badge color="green">Growth Plan</Badge> <Badge color="green">Scale Plan</Badge>
 

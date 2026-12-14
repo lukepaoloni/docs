@@ -3,6 +3,13 @@ title: "Changelog"
 description: "Latest updates and improvements to MatrixRates Import/Export."
 ---
 
+<Update label="December 2026" description="v1.6.5">
+  ### Checkout Fixes
+
+  - **Postcode and City Rules Work Across Delivery Profiles** — If you have more than one delivery profile, importing a file into one profile used to switch off the Postcode and City rules of your other profiles, so their surcharge rates showed for every address. Each profile now keeps its own rules, and importing a file with no Postcode or City values removes only that profile's rules. Rules switched off this way come back the next time you import any profile. If a profile's rules are still missing after that, import that profile's file again.
+  - **Same Rate Name in Two Profiles** — Checkout matches Postcode and City rules by rate name. If another profile has a rate with the same name but different postcodes or cities, the import preview now warns you, and the file you're importing sets the postcodes and cities for both. See [City](/spreadsheet-reference#city).
+</Update>
+
 <Update label="December 2026" description="v1.6.4">
   ### Checkout Fixes
 
