@@ -160,6 +160,8 @@ If customers in one area are offered several rates, check how your `Postcode` pa
 - **Specific rates never hide each other.** If two rates both match a postcode, both show and the customer can pick the cheaper one. Make sure the postcode lists don't overlap.
 - **To stop delivery to an area**, make sure no rate matches it: give every rate for that country a postcode list, exclude the area with `!` (e.g. `!BT*`), and avoid blank postcodes, which show everywhere.
 
+If checkout shows "Enter a valid ZIP / postal code", the postcode doesn't fit the country the customer chose, and Shopify doesn't pass the address to MatrixRates. Only rates with a blank or `*` Postcode and City show until the customer corrects the address. Customers in Jersey, Guernsey or the Isle of Man should choose their own country rather than United Kingdom.
+
 Postcode rules don't appear in Shopify's shipping settings. Test them by going to checkout with an address in each area.
 
 ## Still stuck?

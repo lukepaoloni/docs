@@ -3,6 +3,12 @@ title: "Changelog"
 description: "Latest updates and improvements to MatrixRates Import/Export."
 ---
 
+<Update label="December 2026" description="v1.6.4">
+  ### Checkout Fixes
+
+  - **Invalid Postcodes No Longer Show Every Rate** — When a customer entered a postcode that isn't valid for the country they chose (for example a Jersey postcode with the country set to United Kingdom), Shopify still showed that country's rates but didn't pass the address to MatrixRates, so every rate showed. Rates limited to specific postcodes or cities are now hidden in this case. Rates with a blank or `*` Postcode and City still show.
+</Update>
+
 <Update label="December 2026" description="v1.6.3">
   ### Postcode & City Improvements
 
