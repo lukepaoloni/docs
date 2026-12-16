@@ -3,6 +3,12 @@ title: "Changelog"
 description: "Latest updates and improvements to MatrixRates Import/Export."
 ---
 
+<Update label="December 2026" description="v1.6.6">
+  ### Import Fixes
+
+  - **Clear Error for Grouped Rates on Market-Driven Shipping** — On stores using [market-driven shipping](/market-driven-shipping/overview), Shopify allows one rate per shipping option and no free shipping threshold. A file with [grouped rates](/new-shipping-options/grouped-rates) or a `Free Min Order Amount` used to pass the preview and then fail during the import. The upload now stops with an error naming the rows to change, before anything reaches Shopify.
+</Update>
+
 <Update label="December 2026" description="v1.6.5">
   ### Checkout Fixes
 

@@ -9,6 +9,10 @@ Grouped rates let you create a single shipping option that changes price dependi
   Grouped rates are only available when **New Shipping Options** is enabled. See [Enabling New Shipping Options](/new-shipping-options/enable) if you haven't turned it on yet.
 </Note>
 
+<Warning>
+  Grouped rates aren't available on stores using [market-driven shipping](/market-driven-shipping/overview). Shopify allows one rate per shipping option there, so the import rejects a file that groups rows under one name. To import tiered rates on those stores, turn off **New Shipping Options** in Settings: each row is then imported as its own rate.
+</Warning>
+
 ## How grouping works
 
 There is no extra column to fill in. Grouping is **automatic**: any two or more rows in the same shipping zone with the same rate name are submitted to Shopify as a single shipping option with multiple price tiers.
@@ -119,6 +123,12 @@ If you set a `Free Min Order Amount` on any row in a group, every row that has a
     **Cause:** Two rows in the same group both have a `Free Min Order Amount` set, but the values are different.
 
     **Fix:** Use the same threshold value on all rows in the group, or leave the column blank on all rows.
+  </Accordion>
+
+  <Accordion title={'Shipping option "X" in zone "Y" has N rates — stores on Shopify\'s market-driven shipping allow one rate per shipping option'}>
+    **Cause:** Your store uses [market-driven shipping](/market-driven-shipping/overview) and two or more rows in the same zone share a name. Shopify allows one rate per shipping option on these stores.
+
+    **Fix:** Give each row its own name. Or turn off **New Shipping Options** in Settings and import again: each row is then imported as its own rate, without transit times.
   </Accordion>
 </AccordionGroup>
 
