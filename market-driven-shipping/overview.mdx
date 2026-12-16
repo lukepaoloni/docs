@@ -9,13 +9,38 @@ description: "What changes in MatrixRates when your Shopify store uses market-dr
 - **MatrixRates provides your imported rates to Shopify.** They show at checkout beside any rates you created yourself in Shopify. Importing never changes the rates you created in Shopify.
 - **Importing replaces all MatrixRates rates in every market.** Your file is the full list of MatrixRates rates, not an addition to what's already there, so you change a rate by editing your file and importing again. In Shopify admin you can switch a MatrixRates rate on or off, but you can't edit it there.
 - **Your spreadsheet uses the same columns.** They are the ones in the [Spreadsheet Reference](/spreadsheet-reference). You can leave `Zone` blank.
-- **Rows that share a name stay separate rates.** Shopify allows one rate per shipping option on these stores, with no free shipping threshold. Rows that share a name are imported as separate rates, each with its own transit time, instead of being [grouped](/new-shipping-options/grouped-rates). [`Free Min Order Amount`](/new-shipping-options/new-columns#free-min-order-amount) isn't available, and the import tells you which rows to change.
+- **Rows that share a name stay separate rates.** Shopify allows one rate per shipping option on these stores, with no free shipping threshold. Rows that share a name are imported as separate rates, each with its own transit time, instead of being [grouped](/new-shipping-options/grouped-rates). [`Free Min Order Amount`](/new-shipping-options/new-columns#free-min-order-amount) isn't available, and the import tells you which rows to change. Use a [`0.00` row](#free-shipping-over-an-amount) instead.
 
 <Note>
   To switch a MatrixRates rate off, set its [`Active`](/spreadsheet-reference#active) cell to `no` before importing. Each import creates every rate switched on or off, as its Active cell says. An export shows whether each rate is currently on or off.
 </Note>
 
 Shopify's Help Center explains [how market-driven shipping works](https://help.shopify.com/en/manual/fulfillment/setup/shipping-options/understanding-shipping-options-by-market), including how rates combine at checkout.
+
+## Free shipping over an amount
+
+Add a row with the same name, a `0.00` price and the amount in `Order Subtotal >=`.
+
+For a flat rate, put the amount just below it in `Order Subtotal <=` on the paid row, so only one of the two applies:
+
+```csv
+Zone,Country Code,Name,Price,Order Subtotal >=,Order Subtotal <=,Weight >=,Weight <=
+UK,GB,Standard,3.50 GBP,,199.99 GBP,,
+UK,GB,Standard,0.00 GBP,200.00 GBP,,,
+```
+
+For rates priced by weight, add the `0.00` row beside the weight rows:
+
+```csv
+Zone,Country Code,Name,Price,Order Subtotal >=,Order Subtotal <=,Weight >=,Weight <=
+UK,GB,Standard,3.00 GBP,,,,2.00 kg
+UK,GB,Standard,6.00 GBP,,,2.0001 kg,
+UK,GB,Standard,0.00 GBP,200.00 GBP,,,
+```
+
+<Note>
+  A row can't have both a weight and an order subtotal. On an order over the amount, Shopify offers the free rate as well as the weight rate for that order, and the customer picks one.
+</Note>
 
 ## The Markets page
 
