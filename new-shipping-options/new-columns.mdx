@@ -47,6 +47,10 @@ This column sets an order value above which a shipping rate becomes free. When a
 
 **Format:** A positive number followed by a three-letter currency code, separated by a space (e.g. `100.00 GBP`, `50.00 USD`, `200.00 EUR`). The currency must match your store's primary currency. Leave the cell blank for no threshold.
 
+<Warning>
+  Free shipping thresholds aren't available on stores using [market-driven shipping](/market-driven-shipping/overview). Shopify doesn't allow them there, so leave this column blank or remove it.
+</Warning>
+
 **Rules:**
 - Must be greater than zero.
 - Currency code required.
@@ -60,6 +64,12 @@ This column sets an order value above which a shipping rate becomes free. When a
     **Cause:** You entered `0` or `0.00`.
 
     **Fix:** Enter a positive amount (e.g. `50.00 GBP`), or leave the cell blank.
+  </Accordion>
+
+  <Accordion title={'Free Min Order Amount is not available for shipping option "X" in zone "Y" — stores on Shopify\'s market-driven shipping do not allow a free shipping amount on a shipping option'}>
+    **Cause:** Your store uses [market-driven shipping](/market-driven-shipping/overview), where Shopify doesn't allow a free shipping threshold on a rate.
+
+    **Fix:** Clear the `Free Min Order Amount` cell on the rows named in the error, then import again.
   </Accordion>
 
   <Accordion title="Free Min Order Amount cannot be negative">
