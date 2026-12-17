@@ -100,6 +100,50 @@ If you see a specific error message during import, find it below for a step-by-s
     3. Save your file and import it again.
   </Accordion>
 
+  <Accordion title='Row [number]: Ships from "[name]" is not one of your locations that fulfil online orders'>
+    **Cause:** A name in the `Ships from` cell doesn't match any of your Shopify locations that fulfil online orders. The name may be misspelled, or the location may be switched off or not set to fulfil online orders.
+
+    **Fix:**
+    1. Go to the row number mentioned in the error.
+    2. Replace the name with one from the list at the end of the error. Capital letters don't matter, but the spelling does.
+    3. If the location is missing from that list, open **Settings > Locations** in Shopify and turn on **Fulfill online orders from this location**.
+    4. Save your file and upload it again.
+  </Accordion>
+
+  <Accordion title="Row [number]: Ships from can be * or a list of locations, not both">
+    **Cause:** The `Ships from` cell holds `*` together with location names. `*` already means every location.
+
+    **Fix:**
+    1. Go to the row number mentioned in the error.
+    2. Keep only `*` (or clear the cell) to ship the rate from every location, or remove the `*` and keep the names.
+    3. Save your file and upload it again.
+  </Accordion>
+
+  <Accordion title='Row [number]: Ships from "[name]" matches more than one location'>
+    **Cause:** Two of your Shopify locations have the same name once capital letters are ignored, such as `Depot` and `depot`, so the app can't tell which one you mean.
+
+    **Fix:**
+    1. Open **Settings > Locations** in Shopify and rename one of the two locations.
+    2. Use the new name in your file's `Ships from` cell.
+    3. Save your file and upload it again.
+  </Accordion>
+
+  <Accordion title="Row [number]: Ships from only works on stores that use Shopify's market-driven shipping">
+    **Cause:** A `Ships from` cell is filled in, but your store doesn't use [market-driven shipping](/market-driven-shipping/overview). The column has no effect on other stores, so the import stops instead of ignoring it.
+
+    **Fix:**
+    1. Clear every `Ships from` cell, or delete the column.
+    2. Save your file and upload it again.
+  </Accordion>
+
+  <Accordion title="MatrixRates could not back up your current rates, so nothing was changed">
+    **Cause:** Some of your rates ship only from certain locations, and Shopify didn't return all of them when the app tried to save a copy before importing. The app stopped before changing anything, so your current rates are untouched.
+
+    **Fix:**
+    1. Import the same file again. The problem is usually temporary.
+    2. If it keeps happening, [contact support](#still-stuck).
+  </Accordion>
+
   <Accordion title='Row [number]: Missing required field "zone"'>
     **Cause:** The `Zone` cell on that row is blank. Every row needs a zone name unless your store uses [market-driven shipping](/market-driven-shipping/overview).
 

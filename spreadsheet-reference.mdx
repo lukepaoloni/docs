@@ -1655,7 +1655,7 @@ Offers a rate only on orders that ship from certain locations. A Germany rate wi
 
 A product stocked at only one location can be bought only where that location has a rate. When a row names locations, the import preview shows a **Some rates ship only from certain locations** banner that lists each location and the countries its rates ship to, so you can check before you import. After the import, the [Markets page](/market-driven-shipping/overview#the-markets-page) shows `Ships from US Warehouse` under such a rate.
 
-Two rows that are the same except for Ships from are separate rates. For example, `Standard` for GB from UK Warehouse and `Standard` for GB from US Warehouse can have different prices. If two identical rows reach the same location, such as a `Standard` row with a blank cell and an identical `Standard` row from UK Warehouse, that location gets the rate once.
+Two rows that are the same except for Ships from are separate rates. For example, `Standard` for GB from UK Warehouse and `Standard` for GB from US Warehouse can have different prices. If two identical rows reach the same location, such as a `Standard` row with a blank cell and an identical `Standard` row from UK Warehouse, that location gets the rate once. Rows with different Active values are not identical: an off `Standard` row with a blank cell plus an on `Standard` row from US Warehouse leaves the rate on for orders from US Warehouse and off everywhere else.
 
 **Exports** end with a Ships from column only when at least one rate ships from certain locations. The cell lists the location names in name order, separated by commas, and is blank for a rate that ships from every location. Exporting needs the Growth or Scale plan.
 
@@ -1679,6 +1679,8 @@ If a cell names a location you can't use, the import stops with an error that en
 The list leaves out locations whose names differ only in capitals. On stores without market-driven shipping, any filled Ships from cell stops the import with:
 
 > Row 2: Ships from only works on stores that use Shopify's market-driven shipping. Clear this cell to import the rate
+
+See [Troubleshooting](/troubleshooting#error-message-reference) for how to fix each one.
 
 **Plans:** Ships from is available on all plans. Each row counts once toward your plan's rate limit, however many locations it names.
 
