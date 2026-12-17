@@ -26,6 +26,7 @@ This page explains every column in your shipping rates spreadsheet file. Use it 
 | Transit Time Max Days | No | New Shipping Options | Whole number, 1 or greater | `7` |
 | Free Min Order Amount | No | New Shipping Options | Number + currency code | `50.00 GBP` |
 | Active | No | All Plans | `yes` or `no` (blank means `yes`) | `no` |
+| Ships from | No | All Plans | Location names, comma separated (blank or `*` means every location) | "US Warehouse" |
 
 ## What each column means
 
@@ -1638,6 +1639,49 @@ On stores without market-driven shipping, Shopify admin doesn't list switched-of
 
 See [Troubleshooting](/troubleshooting#error-message-reference) for how to fix each error.
 
+### Ships from
+
+<Note>
+  Works only on stores that use [market-driven shipping](/market-driven-shipping/overview).
+</Note>
+
+Offers a rate only on orders that ship from certain locations. A Germany rate with `US Warehouse` in this column shows at checkout only when the order ships from US Warehouse.
+
+- Enter location names as they appear in Shopify admin under **Settings → Locations**, separated by commas, such as `US Warehouse, UK Warehouse`. Capitals don't matter.
+- Only active locations that fulfil online orders can be named.
+- A blank cell, `*`, or no Ships from column at all means every location. A file without the column imports exactly as before.
+- `*` can't be mixed with names.
+- Ships from is the last column, after Active.
+
+A product stocked at only one location can be bought only where that location has a rate. When a row names locations, the import preview shows a **Some rates ship only from certain locations** banner that lists each location and the countries its rates ship to, so you can check before you import. After the import, the [Markets page](/market-driven-shipping/overview#the-markets-page) shows `Ships from US Warehouse` under such a rate.
+
+Two rows that are the same except for Ships from are separate rates. For example, `Standard` for GB from UK Warehouse and `Standard` for GB from US Warehouse can have different prices. If two identical rows reach the same location, such as a `Standard` row with a blank cell and an identical `Standard` row from UK Warehouse, that location gets the rate once.
+
+**Exports** end with a Ships from column only when at least one rate ships from certain locations. The cell lists the location names in name order, separated by commas, and is blank for a rate that ships from every location. Exporting needs the Growth or Scale plan.
+
+**New locations.** A location you add in Shopify after an import gets only the rates that ship from every location. To give it a rate that ships from certain locations, add its name to that rate's Ships from cell and import again.
+
+**Limits:**
+
+- **Names with commas.** A location whose name contains a comma can't be named, because commas separate the names. It gets only the rates with a blank cell or `*`. To name it, remove the comma from its name in Shopify.
+- **Names that differ only in capitals.** If two locations have the same name apart from capitals, such as `Depot` and `depot`, neither can be named until you rename one of them in Shopify.
+- **Zones with several countries.** A rate applies to every country in its zone, and Ships from doesn't change that. If you fill in Zone and the zone lists several countries, a row that names locations ships from those locations to every country in the zone. To limit it to one country, leave Zone blank, or put all of that country's rows in a zone of their own.
+- **Postcode and City.** Postcode and City rules follow the rate's Name and Country Code, whatever the Ships from. Rows with the same Name and Country Code need the same [Postcode and City lists](#city), even when they ship from different locations. To use different areas, give the rates different Names.
+
+If a cell names a location you can't use, the import stops with an error that ends with the names you can use:
+
+> Row 2: Ships from "Paris" is not one of your locations that fulfil online orders. Use one of: UK Warehouse, US Warehouse
+
+> Row 2: Ships from can be * or a list of locations, not both. Use one of: UK Warehouse, US Warehouse
+
+> Row 2: Ships from "depot" matches more than one location. Rename one of them in Shopify. Use one of: UK Warehouse
+
+The list leaves out locations whose names differ only in capitals. On stores without market-driven shipping, any filled Ships from cell stops the import with:
+
+> Row 2: Ships from only works on stores that use Shopify's market-driven shipping. Clear this cell to import the rate
+
+**Plans:** Ships from is available on all plans. Each row counts once toward your plan's rate limit, however many locations it names.
+
 ## Inline example
 
 Here's what a valid set of shipping rates looks like:
@@ -1683,7 +1727,7 @@ This example shows:
 ### A cell is left blank
 If a cell in a required column is blank, the import will fail. Required columns are: Zone, Country Code, Name, and Price.
 
-On market-driven shipping, Zone may be blank, and the app names the zone for you (see [Zone](#zone)). A blank Active cell means `yes`.
+On market-driven shipping, Zone may be blank, and the app names the zone for you (see [Zone](#zone)). A blank Active cell means `yes`. A blank [Ships from](#ships-from) cell means every location.
 
 **What happens:** You'll get an error message telling you which row has the problem.
 
